@@ -1,8 +1,6 @@
 import { FFmpeg } from "@ffmpeg/ffmpeg";
-import { toBlobURL } from "@ffmpeg/util";
 
-const CORE = `${location.origin}/`;
- let ffmpeg = null;
+let ffmpeg = null;
 let loading = null;
 
 async function ensureFFmpeg() {
@@ -13,8 +11,8 @@ async function ensureFFmpeg() {
     const inst = new FFmpeg();
     inst.on("log", ({ message }) => console.log("[ffmpeg]", message));
     await inst.load({
-      coreURL: await toBlobURL(`${CORE}/ffmpeg-core.js`, "text/javascript"),
-      wasmURL: await toBlobURL(`${CORE}/ffmpeg-core.wasm`, "application/wasm"),
+      coreURL: `${location.origin}/ffmpeg-core.js`,
+      wasmURL: `${location.origin}/ffmpeg-core.wasm`,
     });
     ffmpeg = inst;
     loading = null;
@@ -123,6 +121,7 @@ export async function patch(file, meta, mode, onProgress) {
   if (code !== 0) {
     throw new Error(`ffmpeg keluar dengan kode ${code}`);
   }
+
   onProgress && onProgress(0.9, "Membaca hasil…");
   const data = await eng.readFile(out);
   await eng.deleteFile(inp);
