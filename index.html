@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VeinMethode — TikTok Patcher</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <canvas id="rippleCanvas"></canvas>
+
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">V</div>
+      <div>
+        <h1><span>VeinMethode</span></h1>
+        <div class="tag">Anti 576p · Container Rewrite</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="drop" id="drop">
+        <input id="file" type="file" accept="video/*" hidden />
+        <strong>Letakkan video di sini</strong>
+        <small>atau ketuk untuk memilih (MP4 / MOV)</small>
+      </div>
+
+      <div class="info" id="info"></div>
+
+      <div class="optwrap" id="optwrap">
+        <div class="optlabel">Pertahankan Resolusi</div>
+        <div class="seg" id="seg">
+          <button data-mode="copy" class="active">Asli<small>tanpa re-encode</small></button>
+          <button data-mode="1080">1080p<small>paksa Full HD</small></button>
+          <button data-mode="720">720p<small>paksa HD</small></button>
+        </div>
+      </div>
+
+      <div class="row hidden" id="row">
+        <button class="primary" id="run">Proses Video</button>
+        <button class="ghost" id="reset">Reset</button>
+      </div>
+
+      <div class="prog" id="prog">
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <span class="stat" id="stat"></span>
+      </div>
+
+      <p class="note">Diproses 100% lokal di perangkat. Video tak pernah diunggah ke server.</p>
+    </div>
+  </div>
+
+  <footer><span class="dev">@vein.kuroz</span></footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
