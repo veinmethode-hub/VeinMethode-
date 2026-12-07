@@ -1,5 +1,5 @@
 import "../public/coi-serviceworker.js";
-import { initBackground } from "./background.js";
+import { initBackground, pauseBackground, resumeBackground } from "./background.js";
 import { initRipple, burstAt } from "./ripple.js";
 import { readMeta, patch, save } from "./engine.js";
 import { fmtBytes, renderInfo, setProgress } from "./ui.js";
@@ -40,6 +40,7 @@ function reset() {
   setProgress(fillEl, statEl, 0, "");
   runBtn.disabled = false;
   runBtn.textContent = "Proses Video";
+  resumeBackground();
 }
 
 async function pick(file) {
@@ -95,6 +96,7 @@ runBtn.addEventListener("click", async (e) => {
   runBtn.disabled = true;
   runBtn.textContent = "Memproses…";
   progEl.classList.add("show");
+  pauseBackground();
 
   try {
     const result = await patch(curFile, curMeta, mode, (p, txt) => {
@@ -103,10 +105,12 @@ runBtn.addEventListener("click", async (e) => {
     setProgress(fillEl, statEl, 1, `Selesai · ${fmtBytes(result.oldSize)} → ${fmtBytes(result.newSize)}`);
     save(result.blob, result.filename);
     runBtn.textContent = "Selesai ✓";
+    resumeBackground();
   } catch (err) {
     console.error(err);
     setProgress(fillEl, statEl, 0, `Gagal: ${err.message}`);
     runBtn.disabled = false;
     runBtn.textContent = "Coba Lagi";
+    resumeBackground();
   }
 });

@@ -1,22 +1,20 @@
-const CDN = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
-const FFMPEG_URL = "https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
-const UTIL_URL = "https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js";
+import { FFmpeg } from "@ffmpeg/ffmpeg";
+import { toBlobURL } from "@ffmpeg/util";
+
+const CORE = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
 
 let ffmpeg = null;
 let loading = null;
 
-async function ensureFFmpeg(log) {
+async function ensureFFmpeg() {
   if (ffmpeg) return ffmpeg;
   if (loading) return loading;
 
   loading = (async () => {
-    const { FFmpeg } = await import(FFMPEG_URL);
-    const { toBlobURL } = await import(UTIL_URL);
     const inst = new FFmpeg();
-    inst.on("log", ({ message }) => log && log(message));
     await inst.load({
-      coreURL: await toBlobURL(`${CDN}/ffmpeg-core.js`, "text/javascript"),
-      wasmURL: await toBlobURL(`${CDN}/ffmpeg-core.wasm`, "application/wasm"),
+      coreURL: await toBlobURL(`${CORE}/ffmpeg-core.js`, "text/javascript"),
+      wasmURL: await toBlobURL(`${CORE}/ffmpeg-core.wasm`, "application/wasm"),
     });
     ffmpeg = inst;
     loading = null;
@@ -92,7 +90,7 @@ function buildArgs(mode, inp, out, meta) {
     "-vf", vf,
     "-c:v", "libx264",
     "-profile:v", "high",
-    "-preset", "medium",
+    "-preset", "veryfast",
     "-crf", "18",
     "-maxrate", vMax,
     "-bufsize", vBuf,

@@ -1,14 +1,15 @@
 const bg = document.getElementById("bgCanvas");
 const bx = bg.getContext("2d");
 let W = 0, H = 0;
-const DPR = Math.min(devicePixelRatio || 1, 2);
+const DPR = Math.min(devicePixelRatio || 1, 1.5);
 let strands = [];
 let t = 0;
 let rafId = null;
+let paused = false;
 
 function buildStrands() {
   strands = [];
-  const count = Math.max(9, Math.round(W / 78));
+  const count = Math.max(6, Math.round(W / 110));
   for (let i = 0; i < count; i++) {
     strands.push({
       x: (i + 0.5) * (W / count),
@@ -34,6 +35,11 @@ function resize() {
 }
 
 function frame() {
+  if (paused) {
+    rafId = requestAnimationFrame(frame);
+    return;
+  }
+
   t++;
   bx.clearRect(0, 0, W, H);
 
@@ -44,7 +50,7 @@ function frame() {
   bx.fillStyle = glow;
   bx.fillRect(0, 0, W, H);
 
-  const segs = 26;
+  const segs = 18;
   for (const s of strands) {
     s.x += s.drift;
     if (s.x < -60) s.x = W + 60;
@@ -65,19 +71,7 @@ function frame() {
       ? `rgba(190,10,40,${alpha})`
       : `rgba(125,0,26,${alpha})`;
     bx.lineWidth = 0.8 + s.hue * 1.5;
-    bx.shadowColor = "rgba(220,20,55,.5)";
-    bx.shadowBlur = 9;
     bx.stroke();
-  }
-  bx.shadowBlur = 0;
-
-  for (let i = 0; i < 22; i++) {
-    const px = ((i * 137.5 + t * 0.42) % (W + 80)) - 40;
-    const py = ((i * 219.3 + Math.sin(t * 0.004 + i) * 60 + t * 0.22) % (H + 80)) - 40;
-    bx.beginPath();
-    bx.arc(px, py, 1.1 + (i % 3) * 0.7, 0, Math.PI * 2);
-    bx.fillStyle = `rgba(235,40,70,${0.16 + (i % 4) * 0.07})`;
-    bx.fill();
   }
 
   rafId = requestAnimationFrame(frame);
@@ -89,10 +83,10 @@ export function initBackground() {
   if (rafId === null) frame();
 }
 
-export function destroyBackground() {
-  if (rafId !== null) {
-    cancelAnimationFrame(rafId);
-    rafId = null;
-  }
-  removeEventListener("resize", resize);
+export function pauseBackground() {
+  paused = true;
+}
+
+export function resumeBackground() {
+  paused = false;
 }
