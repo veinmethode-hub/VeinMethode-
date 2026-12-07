@@ -1,11 +1,9 @@
 import "../public/coi-serviceworker.js";
 import { initBackground, pauseBackground, resumeBackground } from "./background.js";
-import { initRipple, burstAt } from "./ripple.js";
 import { readMeta, patch, save } from "./engine.js";
 import { fmtBytes, renderInfo, setProgress } from "./ui.js";
 
 initBackground();
-initRipple();
 
 const $ = (id) => document.getElementById(id);
 const drop = $("drop");
@@ -90,9 +88,8 @@ seg.addEventListener("click", (e) => {
 
 resetBtn.addEventListener("click", reset);
 
-runBtn.addEventListener("click", async (e) => {
+runBtn.addEventListener("click", async () => {
   if (!curFile) return;
-  burstAt(e.clientX, e.clientY);
   runBtn.disabled = true;
   runBtn.textContent = "Memproses…";
   progEl.classList.add("show");
@@ -108,7 +105,8 @@ runBtn.addEventListener("click", async (e) => {
     resumeBackground();
   } catch (err) {
     console.error(err);
-    setProgress(fillEl, statEl, 0, `Gagal: ${err.message}`);
+    const msg = err && err.message ? err.message : String(err);
+    setProgress(fillEl, statEl, 0, `Gagal: ${msg}`);
     runBtn.disabled = false;
     runBtn.textContent = "Coba Lagi";
     resumeBackground();

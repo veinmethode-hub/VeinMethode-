@@ -12,6 +12,7 @@ async function ensureFFmpeg() {
 
   loading = (async () => {
     const inst = new FFmpeg();
+    inst.on("log", ({ message }) => console.log("[ffmpeg]", message));
     await inst.load({
       coreURL: await toBlobURL(`${CORE}/ffmpeg-core.js`, "text/javascript"),
       wasmURL: await toBlobURL(`${CORE}/ffmpeg-core.wasm`, "application/wasm"),
@@ -119,8 +120,10 @@ export async function patch(file, meta, mode, onProgress) {
       : `Re-encode ke ${mode}p (Lanczos · CRF 18)…`
   );
 
-  await eng.exec(buildArgs(mode, inp, out, meta));
-
+  const code = await eng.exec(buildArgs(mode, inp, out, meta));
+  if (code !== 0) {
+    throw new Error(`ffmpeg keluar dengan kode ${code}`);
+  }
   onProgress && onProgress(0.9, "Membaca hasil…");
   const data = await eng.readFile(out);
   await eng.deleteFile(inp);
