@@ -1,8 +1,7 @@
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { toBlobURL } from "@ffmpeg/util";
 
-const CORE = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
-
+const CORE = "/";
 let ffmpeg = null;
 let loading = null;
 
