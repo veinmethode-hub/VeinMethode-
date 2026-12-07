@@ -1,8 +1,8 @@
 import { FFmpeg } from "@ffmpeg/ffmpeg";
 import { toBlobURL } from "@ffmpeg/util";
 
-const CORE = "/";
-let ffmpeg = null;
+const CORE = `${location.origin}/`;
+ let ffmpeg = null;
 let loading = null;
 
 async function ensureFFmpeg() {
